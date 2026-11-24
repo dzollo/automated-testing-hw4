@@ -10,6 +10,7 @@ import com.microsoft.playwright.options.WaitUntilState;
  */
 public abstract class BasePage<T extends BasePage<T>> extends LoadableComponent<T> {
     private static final String BASE_URL = "https://the-internet.herokuapp.com";
+    protected static final String FLASH = "css=#flash";
 
     private final Page page;
 

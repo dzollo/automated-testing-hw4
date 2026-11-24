@@ -7,11 +7,14 @@ import com.microsoft.playwright.Page;
 public class DropdownPage extends BasePage<DropdownPage> {
     private static final String PATH = "/dropdown";
 
+    // тег + id: id уникален, тег подчёркивает тип элемента
+    private static final String DROPDOWN = "css=select#dropdown";
+
     private final Select dropdown;
 
     public DropdownPage(final Page page) {
         super(page);
-        dropdown = new Select(page.locator("#dropdown"), "Dropdown");
+        dropdown = new Select(page.locator(DROPDOWN), "Dropdown");
     }
 
     @Override

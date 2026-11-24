@@ -3,16 +3,21 @@ package com.dzollo.hw4.pages;
 import com.dzollo.hw4.elements.Checkbox;
 import com.microsoft.playwright.Locator;
 import com.microsoft.playwright.Page;
-import com.microsoft.playwright.options.AriaRole;
 
 public class CheckboxesPage extends BasePage<CheckboxesPage> {
     private static final String PATH = "/checkboxes";
+
+    // якорь - форма с id, дальше только семантика (type=checkbox)
+    private static final String ALL_CHECKBOXES = "css=#checkboxes input[type='checkbox']";
+    // позиция чекбокса среди соседей - часть самого селектора (нумерация с 1),
+    // а не .nth() по результату поиска
+    private static final String CHECKBOX_BY_NUMBER = "css=#checkboxes input[type='checkbox']:nth-of-type(%d)";
 
     private final Locator checkboxes;
 
     public CheckboxesPage(final Page page) {
         super(page);
-        checkboxes = page.getByRole(AriaRole.CHECKBOX);
+        checkboxes = page.locator(ALL_CHECKBOXES);
     }
 
     @Override
@@ -30,8 +35,13 @@ public class CheckboxesPage extends BasePage<CheckboxesPage> {
         return checkboxes.count();
     }
 
+    /**
+     * @param index индекс с нуля (как и раньше), в селектор уходит номер с единицы
+     */
     public Checkbox checkbox(final int index) {
-        return new Checkbox(checkboxes.nth(index), "Checkbox #" + (index + 1));
+        final int number = index + 1;
+        return new Checkbox(page().locator(String.format(CHECKBOX_BY_NUMBER, number)),
+                "Checkbox #" + number);
     }
 
     public boolean isChecked(final int index) {

@@ -4,6 +4,8 @@ import com.microsoft.playwright.Locator;
 
 public class Select extends Element {
 
+    private static final String SELECTED_OPTION = "css=option:checked";
+
     public Select(final Locator locator, final String name) {
         super(locator, name);
     }
@@ -17,6 +19,6 @@ public class Select extends Element {
     }
 
     public String selectedText() {
-        return locator().locator("option:checked").innerText().trim();
+        return locator().locator(SELECTED_OPTION).innerText().trim();
     }
 }

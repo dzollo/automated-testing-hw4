@@ -6,10 +6,16 @@ import com.dzollo.hw4.elements.Input;
 import com.dzollo.hw4.model.Credentials;
 import com.dzollo.hw4.model.FlashMessage;
 import com.microsoft.playwright.Page;
-import com.microsoft.playwright.options.AriaRole;
 
 public class LoginPage extends BasePage<LoginPage> {
     private static final String PATH = "/login";
+
+    // id уникален и стабилен -> лучший вариант
+    private static final String USERNAME_INPUT = "css=#username";
+    private static final String PASSWORD_INPUT = "css=#password";
+    // якорь на форму по id + семантика (type=submit), без привязки к классам и
+    // тексту
+    private static final String LOGIN_BUTTON = "css=#login button[type='submit']";
 
     private final Input usernameInput;
     private final Input passwordInput;
@@ -18,11 +24,10 @@ public class LoginPage extends BasePage<LoginPage> {
 
     public LoginPage(final Page page) {
         super(page);
-        usernameInput = new Input(page.getByLabel("Username"), "Username");
-        passwordInput = new Input(page.getByLabel("Password"), "Password");
-        loginButton = new Button(page.getByRole(AriaRole.BUTTON,
-                new Page.GetByRoleOptions().setName("Login")), "Login");
-        flash = new FlashBanner(page.locator("#flash"), "Flash");
+        usernameInput = new Input(page.locator(USERNAME_INPUT), "Username");
+        passwordInput = new Input(page.locator(PASSWORD_INPUT), "Password");
+        loginButton = new Button(page.locator(LOGIN_BUTTON), "Login");
+        flash = new FlashBanner(page.locator(FLASH), "Flash");
     }
 
     @Override

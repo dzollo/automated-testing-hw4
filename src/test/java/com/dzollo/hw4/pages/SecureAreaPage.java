@@ -5,10 +5,15 @@ import com.dzollo.hw4.elements.FlashBanner;
 import com.dzollo.hw4.model.FlashMessage;
 import com.microsoft.playwright.Locator;
 import com.microsoft.playwright.Page;
-import com.microsoft.playwright.options.AriaRole;
 
 public class SecureAreaPage extends BasePage<SecureAreaPage> {
     private static final String PATH = "/secure";
+
+    // XPath оправдан: нужна проверка по тексту; normalize-space() устойчив к пробелам
+    private static final String HEADING = "xpath=//h2[normalize-space()='Secure Area']";
+    // href - семантический контракт ссылки, не зависит от текста и иконок внутри
+    private static final String LOGOUT_LINK = "css=a[href='/logout']";
+    private static final String FLASH = "css=#flash";
 
     private final Locator heading;
     private final Button logoutButton;
@@ -16,13 +21,9 @@ public class SecureAreaPage extends BasePage<SecureAreaPage> {
 
     public SecureAreaPage(final Page page) {
         super(page);
-        heading = page.getByRole(AriaRole.HEADING,
-                new Page.GetByRoleOptions()
-                        .setName("Secure Area")
-                        .setLevel(2));
-        logoutButton = new Button(page.getByRole(AriaRole.LINK,
-                new Page.GetByRoleOptions().setName("Logout")), "Logout");
-        flash = new FlashBanner(page.locator("#flash"), "Flash");
+        heading = page.locator(HEADING);
+        logoutButton = new Button(page.locator(LOGOUT_LINK), "Logout");
+        flash = new FlashBanner(page.locator(FLASH), "Flash");
     }
 
     /**
